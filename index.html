@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoneyWise — Pocket Money &amp; Savings Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <div>
+          <h1 class="brand-title">MoneyWise</h1>
+          <p class="brand-subtitle">Pocket Money &amp; Savings Tracker</p>
+        </div>
+      </div>
+      <span class="step-pill">Step 3 · Dashboard &amp; Alerts</span>
+    </div>
+  </header>
+
+  <main class="container page-shell">
+    <!-- F5: Dashboard & Goal -->
+    <section class="dashboard-section" aria-labelledby="dashboard-heading">
+      <h2 id="dashboard-heading" class="visually-hidden">Dashboard and Savings Goal</h2>
+
+      <div class="kpi-grid">
+        <article class="kpi-card kpi-in">
+          <p class="kpi-label">Total Received</p>
+          <p id="total-received" class="kpi-value">₹0</p>
+        </article>
+        <article class="kpi-card kpi-out">
+          <p class="kpi-label">Total Spent</p>
+          <p id="total-spent" class="kpi-value">₹0</p>
+        </article>
+        <article class="kpi-card kpi-balance">
+          <p class="kpi-label">Current Balance</p>
+          <p id="current-balance" class="kpi-value">₹0</p>
+        </article>
+      </div>
+
+      <!-- F6: Smart Alerts -->
+      <section class="alerts-grid" aria-label="Smart alerts">
+        <div id="alert-goal" class="alert-card alert-info" role="status">
+          <span class="alert-tag">Goal Pace</span>
+          <p id="alert-goal-text" class="alert-text">
+            Set a savings goal and target date to see your daily savings target.
+          </p>
+        </div>
+        <div id="alert-category" class="alert-card alert-info" role="status">
+          <span class="alert-tag">Spending Insight</span>
+          <p id="alert-category-text" class="alert-text">
+            No expenses recorded yet. Add a Money Out entry to see your top spending category.
+          </p>
+        </div>
+      </section>
+
+      <div class="dashboard-panels">
+        <!-- Savings Goal & Progress -->
+        <section class="card goal-card" aria-labelledby="goal-heading">
+          <div class="card-header">
+            <h3 id="goal-heading">Savings Goal</h3>
+            <p class="card-hint">Set a target amount and date to track your progress.</p>
+          </div>
+
+          <form id="goal-form" class="goal-form" novalidate aria-labelledby="goal-heading">
+            <div class="goal-inputs">
+              <div class="field">
+                <label for="goal-amount">
+                  Target Amount (₹) <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <div class="amount-input-wrap">
+                  <span class="currency-prefix" aria-hidden="true">₹</span>
+                  <input
+                    type="text"
+                    id="goal-amount"
+                    name="goalAmount"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="e.g., 2000"
+                    required
+                    aria-invalid="false"
+                    data-error="goal-amount-error"
+                  >
+                </div>
+                <p id="goal-amount-error" class="error-text" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="goal-date">
+                  Target Date <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="date"
+                  id="goal-date"
+                  name="goalDate"
+                  required
+                  aria-invalid="false"
+                  data-error="goal-date-error"
+                >
+                <p id="goal-date-error" class="error-text" hidden></p>
+              </div>
+            </div>
+
+            <div class="goal-actions">
+              <button type="submit" class="btn btn-primary btn-sm">Save Goal</button>
+              <button type="button" id="clear-goal-btn" class="btn btn-secondary btn-sm" hidden>
+                Clear Goal
+              </button>
+            </div>
+          </form>
+
+          <div class="progress-block">
+            <div class="progress-meta">
+              <span id="goal-progress-label" class="progress-label">No goal set yet</span>
+              <span id="goal-progress-pct" class="progress-pct">0%</span>
+            </div>
+            <div
+              id="goal-progress-track"
+              class="progress-track"
+              role="progressbar"
+              aria-label="Savings goal progress"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div id="goal-progress-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <p id="goal-remaining-text" class="card-hint">
+              Enter a target amount and target date above to start tracking.
+            </p>
+          </div>
+        </section>
+
+        <!-- Spending by Category Chart -->
+        <section class="card chart-card" aria-labelledby="chart-heading">
+          <div class="card-header">
+            <h3 id="chart-heading">Spending by Category</h3>
+            <p id="chart-subtitle" class="card-hint">Breakdown of your recorded expenses.</p>
+          </div>
+
+          <div id="chart-empty" class="empty-state chart-empty">
+            <p class="empty-title">No expenses yet</p>
+            <p class="empty-desc">Add a Money Out entry to see your spending chart.</p>
+          </div>
+
+          <div id="chart-content" class="chart-content" hidden>
+            <div class="chart-visual">
+              <svg
+                id="category-donut"
+                class="category-donut"
+                viewBox="0 0 160 160"
+                role="img"
+                aria-label="Spending by category donut chart"
+              ></svg>
+              <div class="donut-center">
+                <span class="donut-center-label">Spent</span>
+                <span id="donut-center-total" class="donut-center-value">₹0</span>
+              </div>
+            </div>
+            <ul id="chart-legend" class="chart-legend" aria-label="Category spending breakdown"></ul>
+          </div>
+
+          <!-- Optional Bonus: Monthly Spending Budget -->
+          <div class="budget-block" aria-labelledby="budget-heading">
+            <div class="budget-header">
+              <h4 id="budget-heading" class="budget-title">Monthly Spending Budget <span class="optional-tag">(Optional)</span></h4>
+            </div>
+
+            <form id="budget-form" class="budget-form" novalidate>
+              <div class="budget-input-row">
+                <div class="amount-input-wrap budget-input-wrap">
+                  <span class="currency-prefix" aria-hidden="true">₹</span>
+                  <input
+                    type="text"
+                    id="budget-amount"
+                    name="budgetAmount"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="e.g., 1000"
+                    aria-label="Monthly spending budget in rupees"
+                    aria-invalid="false"
+                    data-error="budget-amount-error"
+                  >
+                </div>
+                <button type="submit" class="btn btn-secondary btn-sm">Set Budget</button>
+                <button type="button" id="clear-budget-btn" class="btn btn-secondary btn-sm" hidden>
+                  Clear
+                </button>
+              </div>
+              <p id="budget-amount-error" class="error-text" hidden></p>
+            </form>
+
+            <div class="progress-meta">
+              <span id="budget-progress-label" class="progress-label">No monthly budget set</span>
+              <span id="budget-progress-pct" class="progress-pct">0%</span>
+            </div>
+            <div
+              id="budget-progress-track"
+              class="progress-track"
+              role="progressbar"
+              aria-label="Monthly spending budget usage"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div id="budget-progress-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <p id="budget-status-text" class="budget-status-text">
+              Set a monthly limit to get a gentle heads-up if you overspend.
+            </p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <div class="main-layout">
+    <!-- F1: Add Entry -->
+    <section class="card form-card" aria-labelledby="add-entry-heading">
+      <div class="card-header">
+        <h2 id="add-entry-heading">Add Entry</h2>
+        <p id="form-subtitle" class="card-hint">Log pocket money received or expenses spent.</p>
+      </div>
+
+      <form id="entry-form" novalidate aria-labelledby="add-entry-heading">
+        <!-- Date -->
+        <div class="field">
+          <label for="entry-date">
+            Date <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <input
+            type="date"
+            id="entry-date"
+            name="date"
+            required
+            aria-invalid="false"
+            data-error="date-error"
+          >
+          <p id="date-error" class="error-text" hidden></p>
+        </div>
+
+        <!-- Money in / out -->
+        <fieldset class="field fieldset-group" data-error="type-error">
+          <legend>
+            Money in / out <span class="required-mark" aria-hidden="true">*</span>
+          </legend>
+          <div class="radio-toggle" role="radiogroup" aria-required="true">
+            <label class="radio-option">
+              <input type="radio" name="type" value="in" required>
+              <span class="radio-label radio-in">Money In (+)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="type" value="out" required>
+              <span class="radio-label radio-out">Money Out (-)</span>
+            </label>
+          </div>
+          <p id="type-error" class="error-text" hidden></p>
+        </fieldset>
+
+        <!-- Category -->
+        <div class="field">
+          <label for="entry-category">
+            Category <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <select
+            id="entry-category"
+            name="category"
+            required
+            aria-invalid="false"
+            data-error="category-error"
+          >
+            <option value="">Select a category...</option>
+            <option value="Pocket Money">Pocket Money</option>
+            <option value="Food &amp; Snacks">Food &amp; Snacks</option>
+            <option value="Travel">Travel</option>
+            <option value="Books">Books</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Stationery &amp; Supplies">Stationery &amp; Supplies</option>
+            <option value="Savings">Savings</option>
+            <option value="Other">Other</option>
+          </select>
+          <p id="category-error" class="error-text" hidden></p>
+        </div>
+
+        <!-- Amount -->
+        <div class="field">
+          <label for="entry-amount">
+            Amount (₹) <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <div class="amount-input-wrap">
+            <span class="currency-prefix" aria-hidden="true">₹</span>
+            <input
+              type="text"
+              id="entry-amount"
+              name="amount"
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="e.g., 150"
+              required
+              aria-invalid="false"
+              data-error="amount-error"
+            >
+          </div>
+          <p id="amount-error" class="error-text" hidden></p>
+        </div>
+
+        <!-- Optional Note -->
+        <div class="field">
+          <label for="entry-note">
+            Note <span class="optional-tag">(Optional)</span>
+          </label>
+          <input
+            type="text"
+            id="entry-note"
+            name="note"
+            maxlength="80"
+            placeholder="e.g., Canteen samosa, bus pass"
+          >
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-full">Save Entry</button>
+          <button type="button" id="cancel-edit-btn" class="btn btn-secondary btn-full" hidden>
+            Cancel Edit
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- F2, F3 & F4: Saved History, Edit/Delete, Filter & Search -->
+    <section class="card history-card" aria-labelledby="history-heading">
+      <div class="history-header">
+        <div>
+          <h2 id="history-heading">Saved History</h2>
+          <p id="entry-count" class="card-hint">0 entries saved in this browser</p>
+        </div>
+        <button type="button" id="load-sample-btn" class="btn btn-secondary">
+          Load Sample Data
+        </button>
+      </div>
+
+      <search class="filter-panel" aria-label="Filter and search saved entries">
+        <div class="filter-grid">
+          <div class="filter-field filter-search">
+            <label for="filter-keyword">Search</label>
+            <input
+              type="search"
+              id="filter-keyword"
+              placeholder="Search notes or categories..."
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="filter-field">
+            <label for="filter-category">Category</label>
+            <select id="filter-category">
+              <option value="">All Categories</option>
+              <option value="Pocket Money">Pocket Money</option>
+              <option value="Food &amp; Snacks">Food &amp; Snacks</option>
+              <option value="Travel">Travel</option>
+              <option value="Books">Books</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Stationery &amp; Supplies">Stationery &amp; Supplies</option>
+              <option value="Savings">Savings</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="filter-start">From date</label>
+            <input type="date" id="filter-start">
+          </div>
+
+          <div class="filter-field">
+            <label for="filter-end">To date</label>
+            <input type="date" id="filter-end">
+          </div>
+        </div>
+
+        <div class="filter-actions">
+          <button
+            type="button"
+            id="this-week-btn"
+            class="btn btn-chip"
+            aria-pressed="false"
+          >
+            This week (last 7 days)
+          </button>
+          <button type="button" id="reset-filters-btn" class="btn btn-secondary btn-sm">
+            Reset Filters
+          </button>
+        </div>
+      </search>
+
+      <p id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></p>
+
+      <div id="history-empty" class="empty-state">
+        <p id="empty-title" class="empty-title">No entries yet</p>
+        <p id="empty-desc" class="empty-desc">
+          Add your first pocket money or expense entry, or click
+          <strong>Load Sample Data</strong> to test with fictional records.
+        </p>
+      </div>
+
+      <ul id="history-list" class="history-list" aria-label="Saved money entries"></ul>
+    </section>
+    </div>
+  </main>
+
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
