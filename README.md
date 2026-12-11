@@ -14,9 +14,12 @@ MoneyWise is a pure browser-based personal finance tracker built to help student
 ### Screenshots
 | Desktop View | Mobile View (375px) |
 | :--- | :--- |
-| `![MoneyWise Desktop Screenshot](screenshots/desktop.png)` | `![MoneyWise Mobile Screenshot](screenshots/mobile.png)` |
+| `<img width="567" height="595" alt="image" src="https://github.com/user-attachments/assets/903976bd-d82d-443b-944c-a0a823447613" />
+` '<img width="1024" height="607" alt="Screenshot 2026-12-11 130118" src="https://github.com/user-attachments/assets/9b0ea352-e124-4086-8d62-2e7d53097648" />
+' '<img width="1060" height="618" alt="Screenshot 2026-12-11 130104" src="https://github.com/user-attachments/assets/24a5f1f1-5229-4238-aeba-a38e48588e66" />
+'| `` '' '' |
 
-> **Submission Reminder:** Before submitting, test your live link in a **private / Incognito window** to confirm it opens without any login or password, and keep it live at least through **December 27, 2026**.
+
 
 ---
 
@@ -86,15 +89,3 @@ moneywise/
 3. Click **Load Sample Data** to explore with fictional entries, or add your own.
 
 ---
-
-## Deploy to GitHub Pages
-
-1. Push all files (`index.html`, `styles.css`, `app.js`, `README.md`) to a **public** GitHub repository.
-2. Go to **Settings → Pages** in your repository.
-3. Under **Build and deployment → Source**, select **Deploy from a branch**.
-4. Choose your `main` branch and `/ (root)` folder, then click **Save**.
-5. Wait ~1–2 minutes for GitHub Pages to publish your site, then copy the live URL into the **Live Demo** section above.
-6. **Final Verification Checklist:**
-   - Open the live URL in an **Incognito / Private** browser window.
-   - Verify it opens without any login prompt, works cleanly on a **375px** mobile screen, and saves entries across page refreshes.
-   - Keep the repository public and the GitHub Pages site live through **December 27, 2026**.
