@@ -15,7 +15,8 @@ MoneyWise is a pure browser-based personal finance tracker built to help student
 | Desktop View | Mobile View (375px) |
 | :--- | :--- |
 | ' <img width="1060" height="618" alt="Screenshot 2026-12-11 130104" src="https://github.com/user-attachments/assets/cbee131a-28b4-4383-8067-1866fd41c04d" />
-  ' | ' <img width="1080" height="2460" alt="Screenshot_2026-12-11-13-07-43-561_com android chrome" src="https://github.com/user-attachments/assets/560ce306-2b9c-44fb-a224-06c793538807" /> ' | 
+  ' | ' <img width="605" height="633" alt="Screenshot 2026-12-11 161652" src="https://github.com/user-attachments/assets/94d28852-d9de-4a26-9b05-59b59f3a8ba7" />
+ ' | 
 
 
 
