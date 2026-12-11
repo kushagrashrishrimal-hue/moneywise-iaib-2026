@@ -17,9 +17,9 @@ MoneyWise is a pure browser-based personal finance tracker built to help student
 | `<img width="567" height="595" alt="image" src="https://github.com/user-attachments/assets/903976bd-d82d-443b-944c-a0a823447613" />
 ` '<img width="1024" height="607" alt="Screenshot 2026-12-11 130118" src="https://github.com/user-attachments/assets/9b0ea352-e124-4086-8d62-2e7d53097648" />
 ' '<img width="1060" height="618" alt="Screenshot 2026-12-11 130104" src="https://github.com/user-attachments/assets/24a5f1f1-5229-4238-aeba-a38e48588e66" />
-'| <img width="1080" height="2460" alt="Screenshot_2026-12-11-13-08-17-956_com android chrome" src="https://github.com/user-attachments/assets/6d64eaef-62c2-44e3-a878-a830d7598b07" />
- <img width="1080" height="2460" alt="Screenshot_2026-12-11-13-08-11-095_com android chrome" src="https://github.com/user-attachments/assets/b926a756-2f8d-4de3-8214-d0289e1c16c6" />
-<img width="1080" height="2460" alt="Screenshot_2026-12-11-13-08-07-261_com android chrome" src="https://github.com/user-attachments/assets/fc6193c5-b5b6-4464-9357-e5087eb37940" />
+'| '<img width="1080" height="2460" alt="Screenshot_2026-12-11-13-08-17-956_com android chrome" src="https://github.com/user-attachments/assets/6d64eaef-62c2-44e3-a878-a830d7598b07" />'
+ '<img width="1080" height="2460" alt="Screenshot_2026-12-11-13-08-11-095_com android chrome" src="https://github.com/user-attachments/assets/b926a756-2f8d-4de3-8214-d0289e1c16c6" />'
+'<img width="1080" height="2460" alt="Screenshot_2026-12-11-13-08-07-261_com android chrome" src="https://github.com/user-attachments/assets/fc6193c5-b5b6-4464-9357-e5087eb37940" />'
 
  |
 
