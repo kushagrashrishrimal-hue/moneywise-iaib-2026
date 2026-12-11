@@ -20,10 +20,7 @@ MoneyWise is a pure browser-based personal finance tracker built to help student
 '| <img width="1080" height="2460" alt="Screenshot_2026-12-11-13-08-17-956_com android chrome" src="https://github.com/user-attachments/assets/6d64eaef-62c2-44e3-a878-a830d7598b07" />
  <img width="1080" height="2460" alt="Screenshot_2026-12-11-13-08-11-095_com android chrome" src="https://github.com/user-attachments/assets/b926a756-2f8d-4de3-8214-d0289e1c16c6" />
 <img width="1080" height="2460" alt="Screenshot_2026-12-11-13-08-07-261_com android chrome" src="https://github.com/user-attachments/assets/fc6193c5-b5b6-4464-9357-e5087eb37940" />
-<img width="1080" height="2460" alt="Screenshot_2026-12-11-13-08-02-548_com android chrome" src="https://github.com/user-attachments/assets/f6bd834e-5458-41c4-97d8-c05ec36823ee" />
-<img width="1080" height="2460" alt="Screenshot_2026-12-11-13-07-58-661_com android chrome" src="https://github.com/user-attachments/assets/aee6ca98-002a-4c6d-9578-baa62b57c801" />
-<img width="1080" height="2460" alt="Screenshot_2026-12-11-13-07-49-729_com android chrome" src="https://github.com/user-attachments/assets/561930f8-2121-49c1-ab06-9815320ae14d" />
-<img width="1080" height="2460" alt="Screenshot_2026-12-11-13-07-43-561_com android chrome" src="https://github.com/user-attachments/assets/d88e80eb-4300-4449-9844-50c44071bc86" />
+
  |
 
 
