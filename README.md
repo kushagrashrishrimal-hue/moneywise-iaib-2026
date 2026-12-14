@@ -9,7 +9,7 @@ MoneyWise is a pure browser-based personal finance tracker built to help student
 ## Live Demo & Screenshots
 
 - **Live App:** `https://kushagrashrishrimal-hue.github.io/moneywise-iaib-2026/`
-- **Demo Video (2–3 min):** `[PASTE YOUR UNLISTED YOUTUBE OR GOOGLE DRIVE LINK HERE]`
+- **Demo Video (2–3 min):** `https://youtu.be/41_bTOhM8w8`
 
 ### Screenshots
 | Desktop View | Mobile View (375px) |
